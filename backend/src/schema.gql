@@ -1,0 +1,153 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Classroom {
+  academicYear: Int!
+  classroomStudents: ClassroomStudent!
+  createdAt: DateTime!
+  deletedAt: DateTime!
+  gradeLevel: GradeLevel!
+  id: ID!
+  roomName: String!
+  roomNo: String!
+  teacher: Teacher
+  updatedAt: DateTime!
+}
+
+type ClassroomStudent {
+  academicYear: Int!
+  addedAt: DateTime!
+  classroom: Classroom!
+  deletedAt: DateTime!
+  id: ID!
+  student: Student!
+}
+
+input CreateClassroomInput {
+  academicYear: Int!
+  gradeLevelID: Int!
+  roomName: String!
+  roomNo: String!
+  teacherId: Int
+}
+
+input CreateStudentInput {
+  birthDate: DateTime!
+  firstName: String!
+  genderId: Int!
+  gradeLevelID: Int!
+  lastName: String!
+  prefixID: Int!
+  studentCode: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Gender {
+  code: String!
+  id: ID!
+  isActive: Boolean!
+  name: String!
+  nameEn: String!
+  sortOrder: Int!
+  students: [Student!]!
+}
+
+type GradeLevel {
+  classrooms: [Classroom!]!
+  code: String!
+  fullName: String!
+  id: ID!
+  name: String!
+  sortOrder: Int!
+  stage: gradeLevelStage!
+  students: [Student!]!
+}
+
+type Mutation {
+  addedStudent(academicYear: Int!, classroomId: Int!, studentId: Int!): ClassroomStudent!
+  createClassroom(createClassroomInput: CreateClassroomInput!): Classroom!
+  createStudent(createStudentInput: CreateStudentInput!): Student!
+  removeClassRoomStudent(id: Int!): Boolean!
+  removeClassroom(id: Int!): Boolean!
+  removeStudent(id: Int!): Boolean!
+  updateClassroom(updateClassroomInput: UpdateClassroomInput!): Classroom!
+  updateStudent(updateStudentInput: UpdateStudentInput!): Student!
+}
+
+type Prefix {
+  genderId: Int!
+  id: ID!
+  isActive: Boolean!
+  name: String!
+  shortName: String!
+  sortOrder: Int!
+  students: [Student!]!
+  teachers: [Teacher!]!
+}
+
+type Query {
+  classroom(classroomId: Int!): [ClassroomStudent!]!
+  classrooms(roomName: String, roomNo: String, skip: Int! = 0, take: Int! = 20, teacherName: String): [Classroom!]!
+  genders: [Gender!]!
+  gradeLevels: [GradeLevel!]!
+  prefixs: [Prefix!]!
+  students(gradeLevelId: Int, name: String, skip: Int! = 0, studentCode: Int, take: Int! = 20): [Student!]!
+  teachers: [Teacher!]!
+}
+
+type Student {
+  birthDate: DateTime!
+  classroomStudents: ClassroomStudent!
+  createdAt: DateTime!
+  deletedAt: DateTime!
+  firstName: String!
+  gender: Gender!
+  gradeLevel: GradeLevel!
+  id: Float!
+  lastName: String!
+  prefix: Prefix!
+  studentCode: String!
+  updatedAt: DateTime!
+}
+
+type Teacher {
+  classrooms: [Classroom!]!
+  createdAt: DateTime!
+  deletedAt: DateTime!
+  firstName: String!
+  id: ID!
+  lastName: String!
+  prefix: Prefix!
+  teacherCode: String!
+  updatedAt: DateTime!
+}
+
+input UpdateClassroomInput {
+  academicYear: Int
+  gradeLevelID: Int
+  id: Int!
+  roomName: String
+  roomNo: String
+  teacherId: Int
+}
+
+input UpdateStudentInput {
+  birthDate: DateTime
+  firstName: String
+  genderId: Int
+  gradeLevelID: Int
+  id: Int!
+  lastName: String
+  prefixID: Int
+  studentCode: String
+}
+
+enum gradeLevelStage {
+  PRIMARY
+  SECONDARY
+}
