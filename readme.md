@@ -9,8 +9,8 @@ nodejs version 24.19.0
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd <project-folder>
+git clone https://github.com/Focus565/belusys_assingment.git
+cd belusys_assingment
 ```
 
 ### 2. Backend Setup
@@ -56,9 +56,12 @@ Open http://localhost:5173/
 - Removing students from classrooms
 - GraphQL API integration
 
-## MissingFeatures
+## Missing Features
 - Academic year management and historical classroom enrollment.
 - Additional validation and error handling
--
-
+- Teacher assignment can be left unchanged when editing a classroom, but there is no explicit option to clear the assigned teacher.
+- Student name prefixes are not validated against gender.
+- Student grade level can be changed without checking existing classroom enrollment.
+- Classroom room numbers are not validated against a specific format.
+- Duplicate student enrollment in the same classroom is not prevented.
 
